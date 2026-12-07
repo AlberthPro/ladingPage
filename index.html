@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>monday-resto | Reservaciones con modelado de tu espacio</title>
+  <meta name="description" content="Diseña el plano de tu restaurante o salón social y recibe reservaciones sobre tu propio espacio." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+          colors: { lime: { DEFAULT: '#B8F200', dark: '#9AD400' }, ink: '#0C0C0C' }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] { background: #B8F200; }
+    details[open] .faq-icon { transform: rotate(90deg); }
+    .faq-icon { transition: transform .2s; }
+    .table-pulse { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .45; } }
+    @media (prefers-reduced-motion: reduce) { .table-pulse { animation: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body class="bg-[#EEF0F3] font-sans text-ink antialiased">
+
+  <!-- ================= NAV ================= -->
+  <header class="mx-auto max-w-6xl px-6 pt-6">
+    <nav class="flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 text-lg font-bold">
+        <span class="grid h-7 w-7 place-items-center rounded-lg bg-lime">
+          <img src="https://monday-resto.com.mx/dist/icono.png" alt="" srcset="">
+        </span>
+        Monday-resto
+      </a>
+      <ul class="hidden items-center gap-8 text-sm text-neutral-600 md:flex">
+        <li><a class="hover:text-ink" href="#modelado">Modelado</a></li>
+        <li><a class="hover:text-ink" href="#espacios">Espacios</a></li>
+        <li><a class="hover:text-ink" href="#faq">Preguntas</a></li>
+        <li><a class="hover:text-ink" href="#testimonios">Clientes</a></li>
+        <li><a class="hover:text-ink" href="#contacto">Contacto</a></li>
+      </ul>
+      <a href="./login.html" class="rounded-full bg-ink px-5 py-2 text-sm font-medium text-white hover:bg-neutral-800">Iniciar sesión</a>
+    </nav>
+  </header>
+
+  <main class="mx-auto mt-6 max-w-6xl space-y-6 px-4 pb-10 sm:px-6">
+
+    <!-- ================= HERO ================= -->
+    <section class="overflow-hidden rounded-[2rem] bg-white px-6 py-14 sm:px-12 lg:py-20">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <h1 class="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+            Reserva sobre el plano de tu espacio
+          </h1>
+          <p class="mt-6 max-w-md text-neutral-600">
+            Dibuja tu restaurante, salón social o terraza en minutos. Tus clientes eligen mesa
+            directamente en el plano y tú ves la ocupación en tiempo real.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#contacto" class="inline-flex items-center gap-2 rounded-full bg-lime py-1.5 pl-6 pr-1.5 text-sm font-semibold hover:bg-lime-dark">
+              Probar gratis
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-ink text-white">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </span>
+            </a>
+            <a href="#modelado" class="rounded-full border border-neutral-300 px-6 py-3 text-sm font-medium hover:border-ink">Ver el editor</a>
+          </div>
+          <div class="mt-10 flex items-center gap-3">
+            <div class="flex -space-x-3">
+              <!-- IMAGEN: avatar cliente 1 (40x40) -->
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-YmyaysuceUeGek9Jmy8LmGJd_9vxhwGTYWY2LXH7Ww&s=10" alt="Cliente 1" class="h-10 w-10 rounded-full border-2 border-white bg-neutral-200 object-cover" />
+              <!-- IMAGEN: avatar cliente 2 (40x40) -->
+            </div>
+            <p class="text-xs text-neutral-600"><span class="font-semibold text-ink">+ negocios cada mes</span> ya reservan con monday-resto</p>
+          </div>
+        </div>
+
+        <!-- Plano interactivo (SVG decorativo del modelado) -->
+        <div class="relative">
+          <div class="rounded-3xl bg-[#F6F7F8] p-4 sm:p-6">
+            <div class="mb-3 flex items-center justify-between text-xs text-neutral-500">
+              <span class="font-medium text-ink">Salón principal</span>
+              <span class="flex items-center gap-3">
+                <span class="flex items-center gap-1"><i class="h-2.5 w-2.5 rounded-full bg-lime"></i>Libre</span>
+                <span class="flex items-center gap-1"><i class="h-2.5 w-2.5 rounded-full bg-ink"></i>Reservada</span>
+              </span>
+            </div>
+            <svg viewBox="0 0 420 320" class="w-full" role="img" aria-label="Plano de ejemplo de un salón con mesas libres y reservadas">
+              <rect x="6" y="6" width="408" height="308" rx="18" fill="#fff" stroke="#D4D8DD" stroke-width="2"/>
+              <rect x="6" y="130" width="12" height="60" fill="#F6F7F8"/>
+              <text x="26" y="165" font-size="9" fill="#9AA0A6" font-family="sans-serif">Entrada</text>
+              <!-- barra -->
+              <rect x="300" y="22" width="100" height="34" rx="8" fill="#E5E8EC"/>
+              <text x="332" y="43" font-size="10" fill="#6B7280" font-family="sans-serif">Barra</text>
+              <!-- mesas redondas -->
+              <g stroke="#0C0C0C" stroke-width="1.5">
+                <circle cx="90" cy="80" r="26" fill="#B8F200"/>
+                <circle cx="170" cy="80" r="26" fill="#0C0C0C"/>
+                <circle cx="90" cy="170" r="26" fill="#0C0C0C"/>
+                <circle cx="170" cy="170" r="26" fill="#B8F200" class="table-pulse"/>
+              </g>
+              <g font-size="11" font-weight="600" font-family="sans-serif" text-anchor="middle">
+                <text x="90" y="84" fill="#0C0C0C">M1</text>
+                <text x="170" y="84" fill="#fff">M2</text>
+                <text x="90" y="174" fill="#fff">M3</text>
+                <text x="170" y="174" fill="#0C0C0C">M4</text>
+              </g>
+              <!-- mesa larga (evento) -->
+              <rect x="250" y="100" width="130" height="46" rx="10" fill="#B8F200" stroke="#0C0C0C" stroke-width="1.5"/>
+              <text x="315" y="128" font-size="11" font-weight="600" text-anchor="middle" font-family="sans-serif" fill="#0C0C0C">Mesa larga · 12</text>
+              <!-- terraza -->
+              <rect x="30" y="228" width="360" height="66" rx="12" fill="none" stroke="#9AA0A6" stroke-dasharray="6 5" stroke-width="1.5"/>
+              <text x="44" y="246" font-size="9" fill="#9AA0A6" font-family="sans-serif">Terraza</text>
+              <g stroke="#0C0C0C" stroke-width="1.5">
+                <rect x="70" y="256" width="44" height="26" rx="6" fill="#0C0C0C"/>
+                <rect x="150" y="256" width="44" height="26" rx="6" fill="#B8F200"/>
+                <rect x="230" y="256" width="44" height="26" rx="6" fill="#B8F200"/>
+                <rect x="310" y="256" width="44" height="26" rx="6" fill="#0C0C0C"/>
+              </g>
+            </svg>
+          </div>
+          <!-- tarjeta flotante -->
+          <div class="absolute -bottom-4 left-4 rounded-2xl bg-white p-4 shadow-lg ring-1 ring-black/5 sm:-left-6">
+            <p class="text-xs text-neutral-500">Ocupación hoy</p>
+            <p class="mt-0.5 text-2xl font-semibold">78%</p>
+            <div class="mt-2 h-1.5 w-32 rounded-full bg-neutral-200"><div class="h-full w-[78%] rounded-full bg-lime"></div></div>
+          </div>
+          <div class="absolute -top-3 right-4 rounded-2xl bg-ink px-4 py-3 text-white shadow-lg">
+            <p class="text-xs text-neutral-400">Nueva reserva</p>
+            <p class="text-sm font-medium">Mesa 4 · 8:30 pm · 4 personas</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- tipos de negocio -->
+      <div class="mt-16 grid grid-cols-2 gap-6 border-t border-neutral-200 pt-8 text-center text-sm font-medium text-neutral-500 sm:grid-cols-4">
+        <span>Restaurantes</span><span>Salones sociales</span><span>Cafeterías y bares</span><span>Terrazas y jardines</span>
+      </div>
+    </section>
+
+    <!-- ================= MODELADO ================= -->
+    <section id="modelado" class="rounded-[2rem] bg-[#F6F7F8] px-6 py-16 sm:px-12">
+      <div class="grid gap-6 lg:grid-cols-2 lg:items-end">
+        <h2 class="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Modela tu espacio tal como es</h2>
+        <div>
+          <p class="max-w-md text-neutral-600">
+            El editor de monday-resto convierte tu local en un plano digital: mesas, barras, pistas de baile,
+            columnas y zonas. Lo que dibujas es lo que reservan tus clientes.
+          </p>
+          <a href="#contacto" class="mt-5 inline-block rounded-full bg-lime px-5 py-2 text-sm font-semibold hover:bg-lime-dark">Crear mi plano</a>
+        </div>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        <article class="rounded-2xl bg-white p-5">
+          <h3 class="text-lg font-semibold">Editor de arrastrar y soltar</h3>
+          <p class="mt-2 text-sm text-neutral-600">Coloca, gira y redimensiona mesas, sillas y muebles. Ajusta las medidas reales de tu local.</p>
+          <div class="mt-5 aspect-[4/3] overflow-hidden rounded-xl bg-neutral-100">
+            <!-- IMAGEN: captura del editor de plano (800x600) -->
+            <img src="./modelador.png" alt="Editor de plano de monday-resto" class="h-full w-full object-cover" />
+          </div>
+        </article>
+        <article class="rounded-2xl bg-white p-5">
+          <h3 class="text-lg font-semibold">Zonas y capacidad</h3>
+          <p class="mt-2 text-sm text-neutral-600">Divide en salón, terraza, VIP o áreas privadas. Cada zona con su aforo, horarios y reglas.</p>
+          <div class="mt-5 aspect-[4/3] overflow-hidden rounded-xl bg-neutral-100">
+            <!-- IMAGEN: captura de zonas / capacidad (800x600) -->
+            <img src="./areas.png" alt="Zonas y capacidad por área" class="h-full w-full object-cover" />
+          </div>
+        </article>
+        <article class="rounded-2xl bg-white p-5">
+          <h3 class="text-lg font-semibold">Reserva sobre el plano</h3>
+          <p class="mt-2 text-sm text-neutral-600">Tus clientes ven mesas libres, eligen la que prefieren y confirman desde el celular.</p>
+          <div class="mt-5 aspect-[4/3] overflow-hidden rounded-xl bg-neutral-100">
+            <!-- IMAGEN: captura de la vista del cliente reservando (800x600) -->
+            <img src="./reservacion.png" alt="Vista de reserva para el cliente" class="h-full w-full object-cover" />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= VISTA EN VIVO (oscuro) ================= -->
+    <section class="grid gap-8 rounded-[2rem] bg-ink px-6 py-14 text-white sm:px-12 lg:grid-cols-5 lg:items-center">
+      <div class="lg:col-span-2">
+        <h2 class="text-4xl font-semibold leading-tight tracking-tight">Tu salón, en vivo desde cualquier pantalla</h2>
+        <p class="mt-4 text-neutral-400">Consulta qué mesas están libres, reservadas u ocupadas. Mueve una reserva de mesa arrastrándola sobre el plano.</p>
+        <dl class="mt-8 grid grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-white/10 p-4">
+            <dt class="text-xs text-neutral-400">Reservas por semana</dt>
+            <dd class="mt-1 text-3xl font-semibold text-lime">+1.2K</dd>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-4">
+            <dt class="text-xs text-neutral-400">Menos mesas vacías</dt>
+            <dd class="mt-1 text-3xl font-semibold text-lime">-32%</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="lg:col-span-3">
+        <div class="aspect-[16/10] overflow-hidden rounded-2xl bg-neutral-800">
+          <!-- IMAGEN: captura del panel en vivo con el plano completo (1280x800) -->
+          <img src="./enVivo.png" alt="Panel en vivo del plano con mesas" class="h-full w-full object-cover" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ESPACIOS ================= -->
+    <section id="espacios" class="rounded-[2rem] bg-white px-6 py-16 sm:px-12">
+      <div class="grid gap-6 lg:grid-cols-2 lg:items-end">
+        <h2 class="text-4xl font-semibold leading-tight tracking-tight">Para cada tipo de espacio</h2>
+        <p class="max-w-md text-neutral-600">Desde una cafetería de 8 mesas hasta un salón de eventos para 300 invitados.</p>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <article class="group">
+          <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100">
+            <!-- IMAGEN: restaurante (800x1000) -->
+            <img src="./plano_restaurante.png" alt="Restaurante" class="h-full w-full object-cover object-left" />
+            <span class="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white">↗</span>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold">Restaurantes</h3>
+          <p class="text-sm text-neutral-600">Rotación de mesas, lista de espera y turnos por servicio.</p>
+        </article>
+        <article class="group">
+          <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100">
+            <!-- IMAGEN: salón social / eventos (800x1000) -->
+            <img src="./salonSocial.png" alt="Salón social" class="h-full w-full object-cover object-left" />
+            <span class="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-lime">↗</span>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold">Salones sociales</h3>
+          <p class="text-sm text-neutral-600">Bodas, XV años y eventos. Distribuye invitados por mesa y asigna lugares.</p>
+        </article>
+        <article class="group">
+          <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100">
+            <!-- IMAGEN: terraza / bar (800x1000) -->
+            <img src="./terraza.png" alt="Terraza o bar" class="h-full w-full object-cover object-left" />
+            <span class="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white">↗</span>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold">Bares y terrazas</h3>
+          <p class="text-sm text-neutral-600">Zonas al aire libre con aforo propio y reglas por clima o temporada.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq" class="rounded-[2rem] bg-[#F6F7F8] px-6 py-16 sm:px-12">
+      <h2 class="text-center text-4xl font-semibold tracking-tight">Preguntas frecuentes</h2>
+      <p class="mx-auto mt-3 max-w-md text-center text-sm text-neutral-600">Respuestas rápidas sobre cómo funciona monday-resto.</p>
+      <div class="mx-auto mt-10 max-w-2xl space-y-3">
+        <details class="rounded-xl bg-white px-5 py-4">
+          <summary class="flex cursor-pointer items-center justify-between text-sm font-medium">¿Cuánto tarda en crear el plano de mi local?
+            <span class="faq-icon">↗</span></summary>
+          <p class="mt-3 text-sm text-neutral-700">Un local pequeño se modela en 15 a 30 minutos. Puedes empezar con una plantilla y ajustar las medidas.</p>
+        </details>
+        <details class="rounded-xl bg-white px-5 py-4">
+          <summary class="flex cursor-pointer items-center justify-between text-sm font-medium">¿Puedo manejar varias zonas y varios locales?
+            <span class="faq-icon">↗</span></summary>
+          <p class="mt-3 text-sm text-neutral-700">Sí. Cada local puede tener varios planos (salón, terraza, piso superior) y cada zona su propia capacidad y horario.</p>
+        </details>
+        <details class="rounded-xl bg-white px-5 py-4" open>
+          <summary class="flex cursor-pointer items-center justify-between text-sm font-medium">¿Mis clientes eligen su mesa en el plano?
+            <span class="faq-icon">↗</span></summary>
+          <p class="mt-3 text-sm text-neutral-700">Sí. Ven las mesas libres según fecha, hora y número de personas, y confirman su reservación desde el celular.</p>
+        </details>
+        <details class="rounded-xl bg-white px-5 py-4">
+          <summary class="flex cursor-pointer items-center justify-between text-sm font-medium">¿Sirve para eventos con mesas asignadas?
+            <span class="faq-icon">↗</span></summary>
+          <p class="mt-3 text-sm text-neutral-700">Sí. Puedes agrupar mesas, asignar invitados y bloquear áreas completas para un evento privado.</p>
+        </details>
+        <details class="rounded-xl bg-white px-5 py-4">
+          <summary class="flex cursor-pointer items-center justify-between text-sm font-medium">¿Hay una prueba gratuita?
+            <span class="faq-icon">↗</span></summary>
+          <p class="mt-3 text-sm text-neutral-700">Sí, puedes probar monday-resto gratis y modelar tu espacio sin tarjeta.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIOS ================= -->
+    <section id="testimonios" class="rounded-[2rem] bg-white px-6 py-16 sm:px-12">
+      <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+        <h2 class="text-4xl font-semibold leading-tight tracking-tight">Lo que cuentan quienes ya reservan con su plano</h2>
+        <figure class="rounded-2xl bg-[#F6F7F8] p-6">
+          <blockquote class="text-neutral-700">
+            “Antes anotábamos reservas en una libreta y siempre se cruzaban mesas. Con el plano de monday-resto
+            vemos el salón completo y los clientes eligen su lugar sin llamarnos.”
+          </blockquote>
+          <figcaption class="mt-6 flex items-center gap-3">
+            <!-- IMAGEN: foto del cliente (48x48) -->
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-YmyaysuceUeGek9Jmy8LmGJd_9vxhwGTYWY2LXH7Ww&s=10" alt="Foto de cliente" class="h-12 w-12 rounded-full bg-neutral-300 object-cover" />
+            <div>
+              <p class="text-sm font-semibold">Casa Gourmet</p>
+              <p class="text-xs text-neutral-500">Gestiona y administra sus reservaciones</p>
+            </div>
+          </figcaption>
+        </figure>
+          <figure class="rounded-2xl bg-[#F6F7F8] p-6">
+          <blockquote class="text-neutral-700">
+            “Perdiamos la librera de reservaciones y la cocina se volvia un caos con reservaciones en puerta.”
+          </blockquote>
+          <figcaption class="mt-6 flex items-center gap-3">
+            <!-- IMAGEN: foto del cliente (48x48) -->
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-YmyaysuceUeGek9Jmy8LmGJd_9vxhwGTYWY2LXH7Ww&s=10" alt="Foto de cliente" class="h-12 w-12 rounded-full bg-neutral-300 object-cover" />
+            <div>
+              <p class="text-sm font-semibold">Casa Gourmet</p>
+              <p class="text-xs text-neutral-500">Gestiona y administra sus reservaciones</p>
+            </div>
+          </figcaption>
+        </figure>
+        
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= CTA + FOOTER ================= -->
+  <footer id="contacto" class="mx-auto mb-6 max-w-6xl px-4 sm:px-6">
+    <div class="rounded-[2rem] bg-ink px-6 py-16 text-white sm:px-12">
+      <div class="mx-auto max-w-xl text-center">
+        <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">Dibuja tu espacio y empieza a recibir reservas</h2>
+        <p class="mt-3 text-sm text-neutral-400">Déjanos tu correo y te enviamos el acceso al editor.</p>
+        <form class="mx-auto mt-8 flex max-w-md items-center rounded-full bg-white/10 p-1.5" onsubmit="return false">
+          <label for="email" class="sr-only">Correo electrónico</label>
+          <input id="email" type="email" placeholder="tu@correo.com" class="min-w-0 flex-1 bg-transparent px-4 text-sm text-white placeholder-neutral-500 focus:outline-none" />
+          <button class="rounded-full bg-lime px-6 py-2.5 text-sm font-semibold text-ink hover:bg-lime-dark">Enviar</button>
+        </form>
+      </div>
+      <div class="mt-16 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 text-sm text-neutral-400 md:flex-row">
+        <a href="#" class="flex items-center gap-2 font-bold text-white">
+          <span class="grid h-6 w-6 place-items-center rounded-md bg-lime">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0C0C0C" stroke-width="1.8"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="12" height="5" rx="1"/></svg>
+          </span>
+          monday-resto
+        </a>
+        <ul class="flex gap-6">
+          <li><a class="hover:text-white" href="#modelado">Modelado</a></li>
+          <li><a class="hover:text-white" href="#espacios">Espacios</a></li>
+          <li><a class="hover:text-white" href="#faq">Preguntas</a></li>
+          <li><a class="hover:text-white" href="#contacto">Contacto</a></li>
+        </ul>
+        <p class="text-xs">© 2026 monday-resto. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
